@@ -179,9 +179,12 @@ export NIX_CONFIG="experimental-features = nix-command flakes"
 # Useful Nix aliases
 alias nix-search='nix search nixpkgs'
 alias nix-shell-pure='nix-shell --pure'
-alias nix-update='nix-channel --update && nix-env -u'
+# Packages are declared in $DOTFILES/nix/flake.nix and installed with `nix profile`
+# (DOTFILES is resolved from the ~/.zshrc symlink created by bootstrap.sh)
+export DOTFILES="${${:-$HOME/.zshrc}:A:h}"
+alias nix-update='nix flake update --flake "$DOTFILES/nix" && nix profile upgrade --all'
 alias nix-gc='nix-collect-garbage -d'
-alias nix-list='nix-env -q'
+alias nix-list='nix profile list'
 
 # direnv for per-project Nix environments (nix-direnv)
 if command -v direnv &> /dev/null; then

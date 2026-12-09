@@ -14,25 +14,6 @@ echo "Changing to the $dir directory"
 cd $dir
 echo "...done"
 
-if [ $SPIN ]; then
-  echo "Installing oh-my-zsh!"
-  sh -c "$(wget https://raw.github.com/ohmyzsh/ohmyzsh/master/tools/install.sh -O -)"
-  echo "...done"
-
-  echo "Installing Powerlevel10k theme..."
-  git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}/themes/powerlevel10k
-  echo "...done"
-
-  echo "Installing vim-plug..."
-  curl -fLo ~/.vim/autoload/plug.vim --create-dirs \
-    https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
-  echo "...done"
-
-  echo "Installing vim plugins with vim-plug..."
-  vim +PlugInstall +qall
-  echo "...done"
-fi
-
 for file in $files; do
   if [ -L ~/.$file ]; then
     rm ~/.$file
@@ -43,6 +24,42 @@ for file in $files; do
   echo "Creating symlink to $file in home directory."
   ln -s $dir/$file ~/.$file
 done
+
+#===============================================================================
+# Oh-My-Zsh
+#===============================================================================
+omz_dir="$HOME/.oh-my-zsh"
+if [ ! -f "$omz_dir/oh-my-zsh.sh" ]; then
+  echo ""
+  echo "Installing Oh-My-Zsh..."
+
+  # The installer refuses to run if ~/.oh-my-zsh exists (e.g. only custom/
+  # from an earlier Powerlevel10k clone), so set any partial dir aside first
+  omz_partial=""
+  if [ -d "$omz_dir" ]; then
+    omz_partial="$(mktemp -d)"
+    mv "$omz_dir" "$omz_partial/"
+  fi
+
+  # KEEP_ZSHRC: don't replace our symlinked ~/.zshrc
+  # RUNZSH=no: don't drop into a new zsh and halt this script
+  # CHSH=no: leave the login shell alone (zsh is the macOS default)
+  ZSH="$omz_dir" RUNZSH=no CHSH=no KEEP_ZSHRC=yes sh -c \
+    "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" \
+    "" --unattended
+
+  # Restore custom themes/plugins from the partial dir
+  if [ -n "$omz_partial" ]; then
+    if [ -d "$omz_partial/.oh-my-zsh/custom" ]; then
+      cp -Rn "$omz_partial/.oh-my-zsh/custom/." "$omz_dir/custom/"
+    fi
+    rm -rf "$omz_partial"
+  fi
+  echo "...done"
+else
+  echo ""
+  echo "Oh-My-Zsh already installed"
+fi
 
 #===============================================================================
 # Powerlevel10k Theme
@@ -56,6 +73,27 @@ if [ ! -d "$p10k_dir" ]; then
 else
   echo ""
   echo "Powerlevel10k theme already installed"
+fi
+
+#===============================================================================
+# Vim Plugins (after ~/.vimrc is symlinked)
+#===============================================================================
+plug_file="$HOME/.vim/autoload/plug.vim"
+if [ ! -f "$plug_file" ]; then
+  echo ""
+  echo "Installing vim-plug..."
+  curl -fLo "$plug_file" --create-dirs \
+    https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
+  echo "...done"
+else
+  echo ""
+  echo "vim-plug already installed"
+fi
+
+if command -v vim &> /dev/null; then
+  echo "Installing vim plugins with vim-plug..."
+  vim +PlugInstall +qall
+  echo "...done"
 fi
 
 #===============================================================================
@@ -102,6 +140,63 @@ else
 fi
 
 #===============================================================================
+# Nix Packages
+#===============================================================================
+echo ""
+echo "Setting up Nix packages..."
+
+# Load Nix into this (bash) shell if it's installed but not on PATH yet
+if ! command -v nix &> /dev/null && [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then
+  . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+fi
+
+if command -v nix &> /dev/null; then
+  nix_flags=(--extra-experimental-features "nix-command flakes")
+  if nix "${nix_flags[@]}" profile list --json 2>/dev/null | grep -q 'dotfiles-packages'; then
+    echo "Upgrading Nix profile from $dir/nix..."
+    nix "${nix_flags[@]}" profile upgrade --all
+  else
+    echo "Installing Nix profile from $dir/nix..."
+    nix "${nix_flags[@]}" profile install "$dir/nix"
+  fi
+  echo "...done"
+else
+  echo "Nix is not installed. Install it (multi-user) with:"
+  echo "  curl -L https://nixos.org/nix/install | sh -s -- --daemon"
+  echo "then open a new shell and re-run ./bootstrap.sh"
+fi
+
+# nix-direnv integration for direnv
+mkdir -p "$HOME/.config/direnv"
+if [ -L "$HOME/.config/direnv/direnvrc" ]; then
+  rm "$HOME/.config/direnv/direnvrc"
+else
+  mv "$HOME/.config/direnv/direnvrc" "$olddir/direnvrc" 2>/dev/null || true
+fi
+ln -s "$dir/direnvrc" "$HOME/.config/direnv/direnvrc"
+echo "Linked direnvrc"
+
+#===============================================================================
+# Homebrew (macOS apps)
+#===============================================================================
+if [[ "$OSTYPE" == "darwin"* ]]; then
+  echo ""
+  echo "Installing macOS apps from Brewfile..."
+  if [[ -x /opt/homebrew/bin/brew ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  elif [[ -x /usr/local/bin/brew ]]; then
+    eval "$(/usr/local/bin/brew shellenv)"
+  fi
+
+  if command -v brew &> /dev/null; then
+    brew bundle --file "$dir/Brewfile"
+    echo "...done"
+  else
+    echo "Homebrew is not installed; skipping Brewfile. Install it from https://brew.sh"
+  fi
+fi
+
+#===============================================================================
 # Claude Code Configuration
 #===============================================================================
 echo ""
@@ -143,10 +238,11 @@ echo "  - Zsh with Powerlevel10k theme"
 echo "  - MesloLGS NF font for terminal icons"
 echo "  - Vim with vim-plug and CoC.nvim"
 echo "  - Git config with extended aliases"
+echo "  - Nix packages from nix/flake.nix (if Nix is installed)"
+echo "  - macOS apps from Brewfile (macOS only)"
 echo "  - Claude Code settings"
 echo ""
 echo "Next steps:"
 echo "  1. Set your terminal font to 'MesloLGS NF'"
 echo "  2. Restart your shell or run: source ~/.zshrc"
-echo "  3. Open Vim and run :PlugInstall to install plugins"
 echo ""

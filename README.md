@@ -23,6 +23,28 @@ Then restart your shell or run `source ~/.zshrc`.
 | `p10k.zsh` | Powerlevel10k theme configuration |
 | `claude/` | Claude Code AI assistant configuration |
 
+## Nix
+
+CLI packages are declared in [`nix/flake.nix`](nix/flake.nix) and installed into your user profile with `nix profile`.
+
+```bash
+# 1. Install Nix (multi-user daemon), then open a new shell
+curl -L https://nixos.org/nix/install | sh -s -- --daemon
+
+# 2. Install the package set (bootstrap.sh does this automatically when Nix is present)
+nix profile install ./nix
+
+# Update nixpkgs + upgrade installed packages
+nix-update
+
+# After editing the package list in nix/flake.nix
+nix profile upgrade --all
+```
+
+macOS GUI apps (e.g. VS Code) live in the [`Brewfile`](Brewfile) instead, installed with `brew bundle` on macOS.
+
+`direnvrc` is linked to `~/.config/direnv/direnvrc` so `.envrc` files can use nix-direnv's cached `use flake`.
+
 ## Shell (Zsh + Powerlevel10k)
 
 - **Theme**: [Powerlevel10k](https://github.com/romkatv/powerlevel10k) with instant prompt
