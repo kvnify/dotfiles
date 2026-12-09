@@ -76,7 +76,7 @@ CASE_SENSITIVE="true"
 # Add wisely, as too many plugins slow down shell startup.
 
 # Plugins organized by category:
-# - Core: git, git-extras, github
+# - Core: git, git-extras, gh
 # - Node.js: node, nvm, yarn, npm
 # - Ruby: ruby, rails, rbenv, rvm, gem, bundler, rake
 # - Mobile: react-native, pod, xcode, swiftpm
@@ -87,7 +87,7 @@ plugins=(
   # Git & Version Control
   git
   git-extras
-  github
+  gh
 
   # Node.js & JavaScript
   node
