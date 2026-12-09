@@ -14,6 +14,7 @@ Personal dotfiles for macOS/Linux development environments. The repo contains sh
   3. Installs Oh-My-Zsh (if missing, keeping the symlinked `~/.zshrc`), Powerlevel10k theme, vim-plug and Vim plugins, and MesloLGS NF fonts
   4. Symlinks `claude/settings.json` to `~/.claude/settings.json`
   5. Copies `claude/CLAUDE.md` to `~/CLAUDE.md` (global Claude Code context for all projects)
+  6. Runs `rex skill setup --session-naming` (if Rex is installed) to install Rex's skill and its SessionStart hook in `claude/settings.json`
 - **`claude/CLAUDE.md`** — Global project context file applied to all repos (not this repo specifically)
 - **`claude/settings.json`** — Claude Code permissions and environment settings
 
