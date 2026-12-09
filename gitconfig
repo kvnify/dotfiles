@@ -54,10 +54,6 @@
 
         # Show current branch name
         current = branch --show-current
-
-        # Aliases for Graphite compatibility
-        stack = !gt stack
-        submit = !gt submit
 [difftool "Kaleidoscope"]
         cmd = ksdiff --partial-changeset --relative-path \"$MERGED\" -- \"$LOCAL\" \"$REMOTE\"
 

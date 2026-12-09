@@ -156,17 +156,13 @@ git sp        # stash pop
 git cleanup   # delete merged branches
 git recent    # branches sorted by date
 git publish   # push and set upstream
-
-# Graphite
-git stack     # gt stack
-git submit    # gt submit
 ```
 
 ## Claude Code
 
 Pre-configured for [Claude Code](https://claude.ai/code) with:
 
-- **Approved tools**: npm, yarn, bun, git, gh, gt, bundle, rails, swift, nix, docker, and common utilities
+- **Approved tools**: npm, yarn, bun, git, gh, bundle, rails, swift, nix, docker, and common utilities
 - **Project context**: `CLAUDE.md` with coding preferences and style guidelines
 
 ## Requirements
@@ -180,7 +176,6 @@ Pre-configured for [Claude Code](https://claude.ai/code) with:
 
 - [Nerd Font](https://www.nerdfonts.com/) (JetBrains Mono recommended) for icons
 - [Nix](https://nixos.org/download.html) for reproducible package management
-- [Graphite](https://graphite.dev/) for stacked PRs
 
 ## Post-Installation
 

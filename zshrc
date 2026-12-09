@@ -76,7 +76,7 @@ CASE_SENSITIVE="true"
 # Add wisely, as too many plugins slow down shell startup.
 
 # Plugins organized by category:
-# - Core: git, git-extras, github
+# - Core: git, git-extras, gh
 # - Node.js: node, nvm, yarn, npm
 # - Ruby: ruby, rails, rbenv, rvm, gem, bundler, rake
 # - Mobile: react-native, pod, xcode, swiftpm
@@ -87,7 +87,7 @@ plugins=(
   # Git & Version Control
   git
   git-extras
-  github
+  gh
 
   # Node.js & JavaScript
   node
@@ -294,14 +294,6 @@ alias expo-start='npx expo start'
 
 # Watchman (for React Native file watching)
 export WATCHMAN_QUERY_TIMEOUT=30
-
-#===============================================================================
-# Graphite CLI Completions
-#===============================================================================
-# Enable Graphite (gt) shell completions if installed
-if command -v gt &> /dev/null; then
-  eval "$(gt completion)"
-fi
 
 #===============================================================================
 # Powerlevel10k Configuration
