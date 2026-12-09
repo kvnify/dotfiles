@@ -33,6 +33,13 @@
             direnv
             nix-direnv
 
+            # JavaScript / TypeScript (typescript-language-server backs the Claude Code typescript-lsp plugin)
+            bun
+            nodejs
+            pnpm
+            typescript
+            typescript-language-server
+
             # Search / navigation (used by fzf.vim)
             fzf
             ripgrep

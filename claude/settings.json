@@ -1,9 +1,12 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "EDITOR": "vim",
+    "VISUAL": "vim"
+  },
   "permissions": {
     "allow": [
       "Bash(npm *)",
-      "Bash(npx *)",
       "Bash(yarn *)",
       "Bash(pnpm *)",
       "Bash(bun *)",
@@ -35,10 +38,10 @@
       "Bash(rg *)",
       "Bash(fd *)",
       "Bash(fzf *)",
-      "Bash(curl *)",
-      "Bash(wget *)",
+      "Bash(jq *)",
+      "Bash(tree *)",
+      "Bash(bat *)",
       "Bash(mkdir *)",
-      "Bash(rm *)",
       "Bash(cp *)",
       "Bash(mv *)",
       "Bash(touch *)",
@@ -52,18 +55,58 @@
       "Bash(which *)",
       "Bash(type *)",
       "Bash(echo *)",
-      "Bash(printf *)",
-      "Bash(env *)",
-      "Bash(export *)",
-      "Bash(source *)"
+      "Bash(printf *)"
     ],
-    "deny": []
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.*.local)",
+      "Read(**/.env.production*)",
+      "Read(**/.env.staging*)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/secrets/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.config/stripe/**)",
+      "Edit(**/.env)",
+      "Edit(**/.env.local)",
+      "Edit(**/.env.*.local)",
+      "Edit(**/.env.production*)",
+      "Edit(**/.env.staging*)",
+      "Bash(gh repo delete *)",
+      "Bash(stripe * --live*)"
+    ],
+    "ask": [
+      "Bash(rm *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(npx *)",
+      "Bash(find * -exec *)",
+      "Bash(find * -execdir *)",
+      "Bash(find * -ok *)",
+      "Bash(find * -delete*)",
+      "Bash(fd * -x *)",
+      "Bash(fd * -X *)",
+      "Bash(fd * --exec*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean *)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "Bash(git branch -D *)",
+      "Bash(git filter-branch *)",
+      "Bash(gh api *)",
+      "Bash(gh secret *)",
+      "Bash(gh release delete *)",
+      "Bash(gh pr merge *)",
+      "Bash(docker run *)",
+      "Bash(docker system prune*)",
+      "Bash(docker volume rm *)"
+    ]
   },
-  "env": {
-    "EDITOR": "vim",
-    "VISUAL": "vim"
-  },
-  "apiKeyHelper": "",
   "hooks": {
     "SessionStart": [
       {
@@ -77,8 +120,12 @@
       }
     ]
   },
-  "tui": "fullscreen",
-  "theme": "dark",
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": true,
+    "context7@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true,
+    "claude-md-management@claude-plugins-official": true
+  },
   "modelSettings": {
     "claude-opus-5-5": {
       "autoCompactWindow": 1000000
@@ -91,24 +138,8 @@
     },
     "claude-haiku-5-5": {
       "autoCompactWindow": 1000000
-    },
-    "claude-fable-5-1": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-sonnet-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-opus-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-fable-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-opus-4-8": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-opus-4-7": {
-      "autoCompactWindow": 1000000
     }
-  }
+  },
+  "tui": "fullscreen",
+  "theme": "dark"
 }

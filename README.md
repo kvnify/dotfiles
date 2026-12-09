@@ -162,7 +162,10 @@ git publish   # push and set upstream
 
 Pre-configured for [Claude Code](https://claude.ai/code) with:
 
-- **Approved tools**: npm, yarn, bun, git, gh, bundle, rails, swift, nix, docker, and common utilities
+- **Approved tools**: npm, yarn, pnpm, bun, git, gh, bundle, rails, swift, nix, docker, and common read/file utilities
+- **Asks first**: `rm`, `curl`/`wget`, `npx`, `find -exec`/`-delete`, force pushes, `git reset --hard`/`clean`, `gh api`, `docker run`
+- **Denied**: reading or editing real `.env` files (`.env.example` stays readable), keys and `~/.ssh`/`~/.aws`/`gh`/`stripe` credentials, `gh repo delete`, live-mode `stripe` commands
+- **Plugins** (official marketplace, via `enabledPlugins`): `typescript-lsp`, `context7`, `security-guidance`, `claude-md-management`
 - **Project context**: `CLAUDE.md` with coding preferences and style guidelines
 
 ## Requirements

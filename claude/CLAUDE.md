@@ -39,7 +39,7 @@ This file provides context for Claude Code when working on projects.
 ## Code Style Preferences
 
 - 2-space indentation for JavaScript, TypeScript, Ruby, JSON, YAML
-- 4-space indentation for Swift, Go
+- 4-space indentation for Swift
 - Tabs for Go
 - Always use trailing commas in multi-line arrays/objects
 - Prefer async/await over raw promises
@@ -49,7 +49,7 @@ This file provides context for Claude Code when working on projects.
 
 - Write tests for new features
 - Prefer integration tests over unit tests when appropriate
-- Use Jest for JavaScript/TypeScript
+- Use `bun test` for Bun projects; otherwise Vitest (or the runner the project already uses)
 - Use RSpec for Ruby
 - Use XCTest for Swift
 
