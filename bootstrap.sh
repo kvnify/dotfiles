@@ -240,6 +240,28 @@ fi
 echo "...Claude Code configuration done"
 
 #===============================================================================
+# Rex Agent Integration
+#===============================================================================
+# Installs Rex's skill and SessionStart hook into Claude Code (and any other
+# agents Rex finds). Runs after settings.json is symlinked so the hook lands in
+# the tracked file; setup is idempotent and leaves the rest of the file alone.
+echo ""
+echo "Setting up Rex agent integration..."
+
+rex_bin="$(command -v rex 2>/dev/null || true)"
+rex_app_bin="$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex"
+if [ -z "$rex_bin" ] && [ -x "$rex_app_bin" ]; then
+  rex_bin="$rex_app_bin"
+fi
+
+if [ -n "$rex_bin" ]; then
+  "$rex_bin" skill setup --session-naming
+  echo "...done"
+else
+  echo "Rex is not installed; skipping. Re-run ./bootstrap.sh after installing Rex."
+fi
+
+#===============================================================================
 # Summary
 #===============================================================================
 echo ""
@@ -255,6 +277,7 @@ echo "  - Git config with extended aliases"
 echo "  - Nix packages from nix/flake.nix (if Nix is installed)"
 echo "  - macOS apps from Brewfile (macOS only)"
 echo "  - Claude Code settings"
+echo "  - Rex skill and session hook for agents (if Rex is installed)"
 echo ""
 echo "Next steps:"
 echo "  1. Set your terminal font to 'MesloLGS NF'"

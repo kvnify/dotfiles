@@ -167,6 +167,7 @@ Pre-configured for [Claude Code](https://claude.ai/code) with:
 - **Denied**: reading or editing real `.env` files (`.env.example` stays readable), keys and `~/.ssh`/`~/.aws`/`gh`/`stripe` credentials, `gh repo delete`, live-mode `stripe` commands
 - **Plugins** (official marketplace, via `enabledPlugins`): `typescript-lsp`, `context7`, `security-guidance`, `claude-md-management`
 - **Project context**: `CLAUDE.md` with coding preferences and style guidelines
+- **Rex integration**: `bootstrap.sh` runs `rex skill setup --session-naming` when Rex is installed, adding Rex's skill and a SessionStart hook that tells Claude about its Rex terminal and names the session after the task
 
 ## Requirements
 
