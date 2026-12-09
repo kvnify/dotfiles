@@ -33,7 +33,6 @@ This file provides context for Claude Code when working on projects.
 
 ## Git Workflow
 
-- Use **Graphite** (gt) for stacked PRs
 - Keep commits atomic and well-described
 - Use conventional commits when appropriate
 
