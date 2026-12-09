@@ -139,6 +139,20 @@ else
   echo "MesloLGS NF fonts already installed"
 fi
 
+# On macOS, files copied into ~/Library/Fonts aren't always picked up by the
+# font service, so apps like VS Code silently fall back to another font.
+# Register them explicitly (same as installing via Font Book); safe to repeat.
+if [[ "$OSTYPE" == "darwin"* ]]; then
+  for font in "${fonts[@]}"; do
+    osascript -l JavaScript -e '
+      ObjC.import("CoreText");
+      function run(argv) {
+        $.CTFontManagerRegisterFontsForURL($.NSURL.fileURLWithPath($(argv[0])), 2, null);
+      }' "$font_dir/$font" &> /dev/null || true
+  done
+  echo "Registered MesloLGS NF fonts with macOS"
+fi
+
 #===============================================================================
 # Nix Packages
 #===============================================================================
